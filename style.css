@@ -108,9 +108,13 @@ body {
   letter-spacing: 0.4px;
 }
 
-/* ------------------ BUTTONS ------------------ */
+/* ------------------ BUTTONS (BASE FIX) ------------------ */
 .hero-buttons {
   margin-top: 30px;
+  display: flex;              /* 🔥 REQUIRED */
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .btn {
@@ -118,7 +122,6 @@ body {
   background: linear-gradient(135deg, #38bdf8, #818cf8);
   color: #020617;
   text-decoration: none;
-  margin: 6px;
   border-radius: 999px;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -237,6 +240,7 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+
 /* ------------------ THEME TOGGLE ------------------ */
 .theme-toggle {
   background: transparent;
@@ -265,18 +269,70 @@ body.light footer {
 body.light a {
   color: #2563eb;
 }
-/* ------------------ RESPONSIVE ------------------ */
+
+/* ------------------ GOOGLE TRANSLATE ------------------ */
+#google_translate_container {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.goog-te-gadget span {
+  display: none !important;
+}
+
+.goog-te-gadget select {
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+}
+
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.header {
+  top: 0;
+}
+
+
+/* ------------------ RESPONSIVE (MOBILE POLISH) ------------------ */
 @media (max-width: 768px) {
   .header {
     padding: 15px 25px;
   }
 
   nav {
-    display: none; /* clean mobile header */
+    display: none;
   }
 
   .hero h2 {
     font-size: 1.9rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    max-width: 320px;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .section {
@@ -286,4 +342,33 @@ body.light a {
   .skills-grid {
     justify-content: center;
   }
+
+  /* 🔥 HERO BUTTONS FIX */
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  /* Mobile tap feedback */
+  .btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+/* When Google Translate is active */
+html.translated-ltr .header,
+html.translated-rtl .header {
+  top: 40px; /* height of Google banner */
 }
